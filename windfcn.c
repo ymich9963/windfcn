@@ -137,9 +137,6 @@ int select_output_format(windfcn_config_t* restrict windfcn_conf, char* restrict
     if(!(strcmp("csv", strval))) {
         windfcn_conf->outp = &output_file_csv; 
     }
-    if(!(strcmp("audio", strval))) {
-        windfcn_conf->outp = &output_file_audio; 
-    }
 
     if (!windfcn_conf->outp){
         fprintf(stderr, "\nOutput format '%s' not available.\n", strval);
@@ -525,7 +522,7 @@ char* get_extension(char* restrict ifile_name)
 {
     uint8_t extension_len = 0;
     uint8_t extension_found = 0;
-    char* extension = NULL;
+    static char* extension = NULL;
 
     /* Remove the path specifier */
     if (ifile_name[0] == '.' && ifile_name[1] == '\\') {
@@ -555,6 +552,7 @@ char* get_extension(char* restrict ifile_name)
     }
 
     if (strlen(extension) < 1) {
+        free(extension);
 
         return "\0";
     }
